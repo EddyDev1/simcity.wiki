@@ -3,10 +3,10 @@ High-Level Description
 The program begins by getting the name of the config file from the user. Once given a valid name, the config file is read, saving its contents to appropriate variables. After that, if valid, the region file is read. The region layout is stored in a 2 dimensional vector. The members of the vector are structures named Cell that store the information about the cell. This information includes the cells character,  population, whether or not the cell is next to power, how many adjacent cells have a greater than or equal population to its own population, the total population of adjacent cells, the pollution of the cell, the cells position in the vector, and whether or not the cell was updated in a given time step. Once all the data is read in from the files, the initial state of, and the information about, the city is printed. Each cell is checked for power, and the time increment loop is started.
 	First, the commercial function is run. It loops through the city vector and if it encounters a commercial cell, its population is checked. If cell population is 0, the function checks if it is next to a powerline or has at least 1 adjacent cell with a population of at least 1. If either of the conditions are satisfied, 1 worker and 1 good are assigned to a job and the cell's population is increased by 1 in the next time step. Similarly, if a commercial cell's population is found to be 1, it checks if there are at least 2 adjacent cells with population >=1 and if true, 1 worker and 1 good are assigned to increase the cell's population by 1 in the next timestep.
 	After the commercial function, the industrial function is run. If the population of an industrial cell is increased, the total goods is increased by one. Commercial cells get priority over industrial cells, so when more goods become available, the commercial function is run again. The city vector is looped through one more time at the end of the industrial function and goods are added for all the cells that did not get updated that turn.
-	The residential function is run after the commercial and industrial functions to avoid having to check if the 
+	The residential function is run after the commercial and industrial functions to avoid having to check if the res
 
 <img width="328" alt="Screenshot 2023-09-11 at 8 51 50 AM" src="https://github.com/EddyDev1/simcity/assets/125836816/1fc40c5e-864a-4ab3-889a-1ff9103e2e1f">
-res
+
 <img width="327" alt="Screenshot 2023-09-11 at 8 51 29 AM" src="https://github.com/EddyDev1/simcity/assets/125836816/db788d36-1f36-4b50-a7f2-7db4bedde0ac">
 
 idential cells were updated in the current step. 
@@ -25,7 +25,8 @@ The user can input the config file as either a command line argument or after pr
 	The number of rows and columns are saved for use by other functions later. The city vector is then looped through. Each cell has its adjacent cells checked for either a ‘T’ or a ‘P’ to see if they have power. If they are, their next_to_power variable is set to true. 
 
 Residential
-Purpose
+
+<b>Purpose<b>
 The purpose of this function is to generate the population during the simulation. The population is a key factor in determining the flow of the simulation. It provides the simulation with workers that are sent to other sections of the sim. Without this function the simulation stalls.
 Storage and Maintenance
 The data was mainly stored in lists and vectors. These data structures are relatively easy to implement and are flexible. They were of type struct Cell which housed all the information of the said cell. Vectors were mainly used for tracking the city and traversing each 'cell'. The lists on the other hand were for certain cells only that would have their data altered. Most of the time lists and vectors would work hand in hand. If a list was needed then so was a vector. That made organization simple and made maintenance just as simple. Maintenance is low for structures like lists and vectors unless the type is of pointer type. Then it would need to be cleaned up and make sure there are no rogue pointers.
