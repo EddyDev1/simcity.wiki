@@ -1,6 +1,6 @@
 Functionality
 
-See flowchart
+![SimCity (1)](https://github.com/EddyDev1/simcity/assets/125836816/afd81078-3357-4fcd-9847-8149c88f33fa)
 
 Old functionality as well as:
 Test if power-lines actually connect to a power plant
