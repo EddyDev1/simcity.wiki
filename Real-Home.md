@@ -25,8 +25,9 @@ The user can input the config file as either a command line argument or after pr
 	The number of rows and columns are saved for use by other functions later. The city vector is then looped through. Each cell has its adjacent cells checked for either a ‘T’ or a ‘P’ to see if they have power. If they are, their next_to_power variable is set to true. 
 
 **Residential**
-<br>
+
 **Purpose**
+
 The purpose of this function is to generate the population during the simulation. The population is a key factor in determining the flow of the simulation. It provides the simulation with workers that are sent to other sections of the sim. Without this function the simulation stalls.
 
 **Storage and Maintenance**
