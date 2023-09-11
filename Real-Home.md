@@ -4,9 +4,11 @@ The program begins by getting the name of the config file from the user. Once gi
 	First, the commercial function is run. It loops through the city vector and if it encounters a commercial cell, its population is checked. If cell population is 0, the function checks if it is next to a powerline or has at least 1 adjacent cell with a population of at least 1. If either of the conditions are satisfied, 1 worker and 1 good are assigned to a job and the cell's population is increased by 1 in the next time step. Similarly, if a commercial cell's population is found to be 1, it checks if there are at least 2 adjacent cells with population >=1 and if true, 1 worker and 1 good are assigned to increase the cell's population by 1 in the next timestep.
 	After the commercial function, the industrial function is run. If the population of an industrial cell is increased, the total goods is increased by one. Commercial cells get priority over industrial cells, so when more goods become available, the commercial function is run again. The city vector is looped through one more time at the end of the industrial function and goods are added for all the cells that did not get updated that turn.
 	The residential function is run after the commercial and industrial functions to avoid having to check if the 
+
 <img width="328" alt="Screenshot 2023-09-11 at 8 51 50 AM" src="https://github.com/EddyDev1/simcity/assets/125836816/1fc40c5e-864a-4ab3-889a-1ff9103e2e1f">
 res
 <img width="327" alt="Screenshot 2023-09-11 at 8 51 29 AM" src="https://github.com/EddyDev1/simcity/assets/125836816/db788d36-1f36-4b50-a7f2-7db4bedde0ac">
+
 idential cells were updated in the current step. 
 Once all the cells are updated, the city is printed to the screen if the step is a multiple of the refresh rate. Each cell is checked to see if it was updated that turn. If any cells were updated the updated state of the cells are reset back to false, and the adjacent population of each cell is totaled. If no cells were updated or if the maximum number of steps has been reached, the program precedes to the final output.
 	The final state of the region is printed to the screen. The total population for the region and the population of each major cell type are printed as well. After that, the pollution functions are run.
